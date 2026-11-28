@@ -68,7 +68,9 @@ available_node_types:
   ray.head.default:
     resources: {}
     node_config:
-      {% if remote_identity not in ['LOCAL_CREDENTIALS', 'SERVICE_ACCOUNT'] %}
+      {% if remote_identity == 'NONE' %}
+      IamInstanceProfile: null
+      {% elif remote_identity not in ['LOCAL_CREDENTIALS', 'SERVICE_ACCOUNT'] %}
       IamInstanceProfile:
         Name: {{remote_identity}}
       {% endif %}

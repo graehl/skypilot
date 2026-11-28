@@ -1537,7 +1537,7 @@ class RemoteIdentityOptions(enum.Enum):
     LOCAL_CREDENTIALS = 'LOCAL_CREDENTIALS'
     SERVICE_ACCOUNT = 'SERVICE_ACCOUNT'
     NO_UPLOAD = 'NO_UPLOAD'
-    # Kubernetes only: the pod gets no API credentials at all.
+    # Kubernetes / AWS: no remote API credentials or IAM instance profile.
     NONE = 'NONE'
 
 

@@ -73,10 +73,13 @@ def bootstrap_instances(
     assert subnet_ids is None, 'SkyPilot: SubnetIds is not supported.'
 
     # The head node needs to have an IAM role that allows it to create further
-    # EC2 instances.
+    # EC2 instances, unless explicitly disabled via `remote_identity: NONE`
+    # (which sets `IamInstanceProfile: None`).
     if 'IamInstanceProfile' not in node_cfg:
         iam = aws.resource('iam', region_name=region, **aws_credentials)
         node_cfg['IamInstanceProfile'] = _configure_iam_role(iam)
+    elif node_cfg['IamInstanceProfile'] is None:
+        del node_cfg['IamInstanceProfile']
 
     ec2 = aws.resource('ec2', region_name=region, **aws_credentials)
 
